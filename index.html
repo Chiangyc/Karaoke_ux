@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karaoke UI Prototype</title>
+  <style>
+    :root{
+      --bg:#F7F8FB;
+      --surface:#FFFFFF;
+      --text:#243447;
+      --muted:#6B7A8C;
+      --line:#D9E0E8;
+      --blue:#4F7CAC;
+      --blue-dark:#3E6896;
+      --purple:#7B6FA8;
+      --purple-dark:#5F577F;
+      --danger-bg:#FBE4E1;
+      --danger:#B85C52;
+      --soft:#EEF3F7;
+      --shadow:0 2px 8px rgba(36,52,71,.08);
+      --radius-xl:24px;
+      --radius-lg:20px;
+      --radius-md:16px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background:#0F172A;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+
+    .phone{
+      width:390px;
+      height:844px;
+      background:var(--bg);
+      border:8px solid #111;
+      border-radius:48px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 30px 60px rgba(0,0,0,.35);
+    }
+
+    .notch{
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:160px;
+      height:28px;
+      background:#111;
+      border-radius:0 0 28px 28px;
+      z-index:40;
+    }
+
+    .screen{
+      height:100%;
+      overflow:auto;
+      padding:28px 20px 112px;
+      background:var(--bg);
+    }
+
+    .screen.ktv{
+      background:var(--purple-dark);
+    }
+
+    .topspace{ height:26px; }
+
+    .header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:22px;
+    }
+
+    .back{
+      border:none;
+      background:transparent;
+      color:var(--blue);
+      font-size:16px;
+      cursor:pointer;
+      padding:4px 6px;
+      border-radius:10px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .ktv .back{ color:#e9d5ff; }
+
+    .title{
+      font-size:32px;
+      font-weight:700;
+      line-height:1.1;
+      margin:0;
+    }
+
+    .subtitle{
+      font-size:18px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    .center{ text-align:center; }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:16px;
+    }
+
+    .hero-btn, .mini-option, .category-btn, .primary-btn, .secondary-btn, .favorite-btn, .tab, .sort-btn, .bottom-btn{
+      border:none;
+      cursor:pointer;
+      font:inherit;
+    }
+
+    .hero-btn{
+      aspect-ratio:1/1;
+      border-radius:28px;
+      background:var(--blue);
+      color:white;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      font-size:20px;
+      line-height:1.25;
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-icon{font-size:34px}
+
+    .section-title{
+      font-size:22px;
+      font-weight:700;
+      margin:28px 0 14px;
+    }
+
+    .card{
+      background:var(--surface);
+      border-radius:24px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+
+    .song-title{
+      font-size:20px;
+      line-height:1.28;
+      font-weight:600;
+      margin:0 0 10px;
+    }
+
+    .song-meta{
+      font-size:16px;
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+
+    .btn-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      width:100%;
+    }
+
+    .primary-btn{
+      background:var(--blue);
+      color:white;
+      border-radius:16px;
+      padding:0 18px;
+      height:52px;
+      font-size:18px;
+      width:100%;
+    }
+
+    .primary-btn:hover{ background:var(--blue-dark); }
+
+    .favorite-btn, .secondary-btn, .sort-btn{
+      background:var(--soft);
+      color:var(--text);
+      border-radius:16px;
+      padding:0 18px;
+      height:52px;
+      font-size:18px;
+      width:100%;
+    }
+
+    .favorite-btn.active{
+      background:var(--danger-bg);
+      color:var(--danger);
+    }
+
+    .searchbox{
+      position:relative;
+      margin-bottom:24px;
+    }
+
+    .searchbox input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:#EEF3F7;
+      border-radius:24px;
+      font-size:18px;
+      padding:18px 18px 18px 52px;
+      color:var(--text);
+    }
+
+    .searchbox span{
+      position:absolute;
+      left:20px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#8FA0B2;
+      font-size:18px;
+    }
+
+    .mini-option{
+      background:var(--surface);
+      border-radius:24px;
+      padding:22px 10px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      min-height:148px;
+      font-size:18px;
+    }
+
+    .mini-icon{font-size:28px}
+
+    .search-list button, .singer-card{
+      width:100%;
+      border:none;
+      background:var(--surface);
+      box-shadow:var(--shadow);
+      border-radius:24px;
+      padding:22px;
+      font-size:18px;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+      cursor:pointer;
+      color:var(--text);
+    }
+
+    .chips{
+      display:flex;
+      gap:12px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .tab{
+      min-width:132px;
+      text-align:center;
+      background:var(--surface);
+      color:#374151;
+      padding:16px 18px;
+      border-radius:20px;
+      font-size:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .tab.active{
+      background:var(--blue);
+      color:white;
+    }
+
+    .filters{
+      display:flex;
+      gap:14px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      border:none;
+      background:var(--surface);
+      box-shadow:var(--shadow);
+      border-radius:18px;
+      padding:14px 18px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    .chip.active{
+      background:var(--blue);
+      color:white;
+    }
+
+    .sort-row{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin:18px 0 20px;
+    }
+
+    .sort-row label{
+      font-size:18px;
+      color:#4b5563;
+    }
+
+    .sort-btn{
+      min-width:210px;
+      border:2px solid #d1d5db;
+      background:white;
+      height:52px;
+    }
+
+    .lyrics-card{
+      background:rgba(255,255,255,.92);
+      border-radius:30px;
+      padding:28px 22px;
+      min-height:360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:var(--shadow);
+    }
+
+    .lyrics{ width:100%; text-align:center; }
+
+    .line{
+      font-size:18px;
+      line-height:1.45;
+      color:#374151;
+      margin:0 0 22px;
+    }
+
+    .line.current{ color:var(--blue); }
+
+    .screen.ktv .line.current{ color:#60a5fa; }
+    .screen.ktv .line{ color:#f3f4f6; }
+
+    .big-player{
+      width:100%;
+      font-size:22px;
+      padding:0 20px;
+      height:62px;
+      border-radius:24px;
+      background:var(--blue);
+      color:white;
+      margin-top:18px;
+    }
+
+    .screen.ktv .big-player{ background:#a21caf; }
+
+    .bottom-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .secondary-btn.outline{ border:3px solid rgba(255,255,255,.65); }
+
+    .screen.ktv .secondary-btn{
+      background:#7e22ce;
+      color:white;
+    }
+
+    .bottom-nav{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      background:white;
+      border-top:1px solid #d1d5db;
+      height:102px;
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      padding:10px 10px 18px;
+      z-index:30;
+    }
+
+    .nav-item{
+      border:none;
+      background:transparent;
+      font:inherit;
+      color:#4b5563;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      min-width:80px;
+    }
+
+    .nav-item.active{ color:var(--blue); }
+
+    .nav-icon{
+      font-size:22px;
+      line-height:1;
+    }
+
+    .nav-label{
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .hidden{ display:none !important; }
+
+    .profile-msg{
+      margin-top:40px;
+      text-align:center;
+      font-size:16px;
+      color:var(--muted);
+    }
+
+    .btn-row > *{ min-width:0; }
+    .hero-btn, .mini-option, .card, .search-list button, .singer-card{ max-width:100%; }
+    .search-list button{ font-size:18px; padding:18px 18px; }
+    .search-list button span:last-child{ font-size:16px; }
+
+    /* KTV mode */
+    .screen.ktv{
+      background:linear-gradient(180deg, #5A6B82 0%, #4F5E73 100%);
+    }
+
+    .screen.ktv .subtitle{
+      color:#E7EEF5;
+    }
+
+    .screen.ktv .lyrics-card{
+      background:rgba(17,24,39,.26);
+      border:2px solid rgba(255,255,255,.16);
+      min-height:430px;
+      padding-top:40px;
+      padding-bottom:40px;
+    }
+
+    .screen.ktv .lyrics{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      min-height:100%;
+    }
+
+    .screen.ktv .line{
+      color:rgba(255,255,255,.62);
+      font-size:22px;
+      margin:0 0 24px;
+    }
+
+    .screen.ktv .line.current{
+      color:#FFD989;
+      font-size:32px;
+      font-weight:700;
+      text-shadow:0 2px 10px rgba(0,0,0,.22);
+    }
+
+    .ktv-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.2px;
+      margin-bottom:12px;
+    }
+
+    .ktv-hint{
+      font-size:14px;
+      color:rgba(255,255,255,.78);
+      text-align:center;
+      margin-top:-2px;
+      margin-bottom:16px;
+      font-weight:600;
+    }
+
+    .screen.ktv .big-player{
+      background:#D9A441;
+      color:#243447;
+      font-weight:700;
+    }
+
+    .screen.ktv .secondary-btn{
+      background:rgba(255,255,255,.18);
+      color:#ffffff;
+      border:1px solid rgba(255,255,255,.22);
+    }
+
+    .screen.ktv .secondary-btn.outline{
+      background:#F4F7FA;
+      color:#4F5E73;
+      border:none;
+    }
+
+    .screen.ktv .favorite-btn{
+      background:#FBE4E1;
+      color:#B85C52;
+    }
+
+    /* Browse page new style only */
+    .browse-page .header{
+      margin-bottom:8px;
+    }
+
+    .browse-title-wrap{
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    .browse-category{
+      width:100%;
+      border:none;
+      border-radius:24px;
+      color:#fff;
+      padding:16px 22px;
+      font-size:24px;
+      font-weight:800;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:16px;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+    }
+
+    .browse-category.popular{ background:#C88D74; }
+    .browse-category.nostalgic{ background:#8094C4; }
+    .browse-category.random{ background:#6291C0; }
+
+    .singers-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px 18px;
+      margin-top:8px;
+    }
+
+    .singer-item{
+      border:none;
+      background:transparent;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      padding:0;
+      cursor:pointer;
+    }
+
+    .singer-photo{
+      width:92px;
+      height:92px;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+      box-shadow:var(--shadow);
+      background:#ddd;
+    }
+
+    .singer-name{
+      font-size:16px;
+      font-weight:800;
+      text-align:center;
+      color:#111827;
+      line-height:1.25;
+    }
+
+    /* 月亮代表我的心 KTV 專用樣式 */
+    .screen.ktv.moon-song{
+      background:linear-gradient(180deg, #6B7A91 0%, #5A6980 100%);
+    }
+
+    .screen.ktv.moon-song .back{
+      color:#F3D9FF;
+      font-weight:700;
+    }
+
+    .ktv-player-wrap{
+      text-align:center;
+    }
+
+    .ktv-player-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .ktv-song-title{
+      font-size:28px;
+      line-height:1.15;
+      font-weight:700;
+      color:#fff;
+      margin:0;
+    }
+
+    .ktv-song-singer{
+      font-size:18px;
+      color:rgba(255,255,255,.86);
+      margin-top:8px;
+      margin-bottom:18px;
+    }
+
+    .ktv-cover{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+      border-radius:26px;
+      display:block;
+      margin-bottom:14px;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+    }
+
+    .ktv-lyrics-panel{
+      background:rgba(54,70,93,.5);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:30px;
+      padding:34px 24px;
+      min-height:390px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .ktv-lyrics-panel .lyrics{
+      width:100%;
+      text-align:center;
+    }
+
+    .ktv-lyrics-panel .line{
+      color:rgba(255,255,255,.62);
+      font-size:19px;
+      line-height:1.6;
+      margin:0 0 22px;
+    }
+
+    .ktv-lyrics-panel .line.current{
+      color:#FFD77A;
+      font-size:27px;
+      font-weight:700;
+      line-height:1.45;
+    }
+
+    .ktv-play-btn{
+      width:100%;
+      height:62px;
+      border:none;
+      border-radius:24px;
+      background:#D9A441;
+      color:#243447;
+      font-size:22px;
+      font-weight:700;
+      margin-top:16px;
+      cursor:pointer;
+    }
+
+    .ktv-action-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .ktv-exit-btn{
+      border:none;
+      border-radius:18px;
+      height:56px;
+      background:#F4F4F6;
+      color:#5B677B;
+      font-size:19px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .ktv-favorite-btn{
+      border:none;
+      border-radius:18px;
+      height:56px;
+      background:#FBE4E1;
+      color:#B85C52;
+      font-size:19px;
+      font-weight:700;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+    <div id="screen" class="screen"></div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item" data-nav="favorites">
+        <div class="nav-icon">♡</div>
+        <div class="nav-label">Favorites</div>
+      </button>
+      <button class="nav-item" data-nav="home">
+        <div class="nav-icon">⌂</div>
+        <div class="nav-label">Home</div>
+      </button>
+      <button class="nav-item" data-nav="profile">
+        <div class="nav-icon">👤</div>
+        <div class="nav-label">Profile</div>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const songs = [
+      {
+        id:'1',
+        title:'Moon Represents My Heart',
+        singer:'Teresa Teng',
+        year:'1977',
+        cover:'images/ktv/moon-represents-my-heart.jpg',
+        lyrics:[
+          'You ask me how deep I love you',
+          'How much I love you',
+          'My affection is true',
+          'My love is true',
+          'The moon represents my heart'
+        ]
+      },
+      {
+        id:'2',
+        title:'Sweet Honey Honey',
+        singer:'Teresa Teng',
+        year:'1979',
+        lyrics:[
+          'Sweet like honey',
+          'Sweet like honey',
+          'Your smile is so sweet',
+          'Like flowers blooming in spring'
+        ]
+      },
+      {
+        id:'3',
+        title:'Unforgettable Tonight',
+        singer:'Li Guyi',
+        year:'1984',
+        lyrics:[
+          'Tonight is an unforgettable night',
+          'No matter where we are',
+          'We are all together in spirit'
+        ]
+      },
+      {
+        id:'4',
+        title:'Story of Spring',
+        singer:'Dong Wenhua',
+        year:'1994',
+        lyrics:[
+          'In the spring of 1979',
+          'An old man drew a circle',
+          'The story of spring begins'
+        ]
+      },
+      {
+        id:'5',
+        title:'Jasmine Flower',
+        singer:'Traditional',
+        year:'Traditional',
+        lyrics:[
+          'Beautiful jasmine flower',
+          'Beautiful jasmine flower',
+          'So fragrant and white',
+          'Everyone loves to pick it'
+        ]
+      },
+
+      {
+        id:'6',
+        title:'Plum Blossom',
+        singer:'Fei Yu-Ching',
+        year:'1979',
+        lyrics:['Plum blossom blooms in winter']
+      },
+      {
+        id:'7',
+        title:'Good Night Song',
+        singer:'Fei Yu-Ching',
+        year:'1979',
+        lyrics:['Good night, good night']
+      },
+      {
+        id:'8',
+        title:'Farewell, My Love',
+        singer:'Fei Yu-Ching',
+        year:'1981',
+        lyrics:['Farewell, my love']
+      },
+      {
+        id:'9',
+        title:'One Pruned Plum Blossom',
+        singer:'Fei Yu-Ching',
+        year:'1983',
+        lyrics:['One pruned plum blossom']
+      },
+      {
+        id:'10',
+        title:'Promise in the Wind',
+        singer:'Fei Yu-Ching',
+        year:'1987',
+        lyrics:['Promise in the wind']
+      },
+      {
+        id:'11',
+        title:'Song of the Boatman',
+        singer:'Fei Yu-Ching',
+        year:'1980',
+        lyrics:['Song of the boatman']
+      },
+      {
+        id:'12',
+        title:'A Thousand Miles Away',
+        singer:'Fei Yu-Ching',
+        year:'2006',
+        lyrics:['A thousand miles away']
+      }
+    ];
+
+    const categories = {
+      popular: { title:'Popular Songs', songs:[songs[0], songs[1], songs[2]] },
+      nostalgic: { title:'Nostalgic Songs', songs:[songs[0], songs[1], songs[4], songs[6], songs[7]] },
+      random: { title:'Random Songs', songs:[songs[2], songs[5], songs[8], songs[11]] },
+      children: { title:"Children's Songs", songs:[songs[4]] },
+      duet: { title:'Duet Songs', songs:[songs[1], songs[3]] }
+    };
+
+    const state = {
+      page:'home',
+      stack:['home'],
+      favorites:new Set(['1','2']),
+      activeFavoritesTab:'songs',
+      favoriteSort:'recent',
+      songListTitle:'Search Results',
+      songListSongs:[songs[0], songs[1], songs[2]],
+      playerSongId:'1',
+      currentLine:0,
+      isPlaying:false,
+      ktv:false,
+      timer:null,
+      currentNav:'home'
+    };
+
+    const screen = document.getElementById('screen');
+    const navButtons = [...document.querySelectorAll('.nav-item')];
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+      }[ch]));
+    }
+
+    function push(page, extras={}){
+      state.page = page;
+      Object.assign(state, extras);
+      state.stack.push(page);
+      render();
+    }
+
+    function back(){
+      if (state.stack.length > 1) state.stack.pop();
+      state.page = state.stack[state.stack.length - 1] || 'home';
+      if (state.page !== 'player') stopPlayback();
+      render();
+    }
+
+    function stopPlayback(){
+      state.isPlaying = false;
+      clearInterval(state.timer);
+      state.timer = null;
+    }
+
+    function toggleFavorite(id){
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      render();
+    }
+
+    function openSongList(title, list){
+      push('songList', {
+        songListTitle:title,
+        songListSongs:list
+      });
+    }
+
+    function openPlayer(id){
+      stopPlayback();
+      push('player', {
+        playerSongId:id,
+        currentLine:0,
+        ktv:false,
+        isPlaying:false
+      });
+    }
+
+    function getFavoriteSongs(){
+      const favs = songs.filter(s => state.favorites.has(s.id));
+      if (state.favoriteSort === 'az') {
+        return [...favs].sort((a,b) => a.title.localeCompare(b.title));
+      }
+      return favs;
+    }
+
+    function renderSongCard(song){
+      const fav = state.favorites.has(song.id);
+      return `
+        <div class="card">
+          <div class="song-title">${escapeHtml(song.title)}</div>
+          <div class="song-meta">${escapeHtml(song.singer)}${song.year ? ` • ${escapeHtml(song.year)}` : ''}</div>
+          <div class="btn-row">
+            <button class="primary-btn" onclick="openPlayer('${song.id}')">▶️ Play</button>
+            <button class="favorite-btn ${fav ? 'active' : ''}" onclick="toggleFavorite('${song.id}')">${fav ? '♥' : '♡'} Favorite</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome(){
+      const recentlyPlayed = songs.slice(0,3);
+      return `
+        <div class="topspace"></div>
+        <h1 class="title center">Music</h1>
+        <div class="grid-2" style="margin-top:34px;">
+          <button class="hero-btn" onclick="push('search')">
+            <div class="hero-icon">⌕</div>
+            <div>Search<br>Song</div>
+          </button>
+          <button class="hero-btn" onclick="push('browse')">
+            <div class="hero-icon">☰</div>
+            <div>Browse<br>Songs</div>
+          </button>
+        </div>
+        <div class="section-title">Recently Played</div>
+        ${recentlyPlayed.map(renderSongCard).join('')}
+      `;
+    }
+
+    function renderSearch(){
+      const recent = ['Teresa Teng','The Moon','Sweet Honey'];
+      return `
+        <div class="topspace"></div>
+        <div class="header">
+          <button class="back" onclick="back()">← Back</button>
+          <h1 class="title">Search</h1>
+        </div>
+
+        <div class="searchbox">
+          <span>⌕</span>
+          <input placeholder="Search by singer, lyrics, or humming">
+        </div>
+
+        <div class="grid-3">
+          <button class="mini-option" onclick="openSongList('Search Results', [songs[0], songs[1], songs[2]])">
+            <div class="mini-icon" style="color:#2563eb">🎤</div>
+            <div>Singer</div>
+          </button>
+          <button class="mini-option" onclick="openSongList('Search Results', [songs[0], songs[1]])">
+            <div class="mini-icon" style="color:#16a34a">♪</div>
+            <div>Lyrics</div>
+          </button>
+          <button class="mini-option" onclick="openSongList('Search Results', [songs[0], songs[2]])">
+            <div class="mini-icon" style="color:#9333ea">♫</div>
+            <div>Melody</div>
+          </button>
+        </div>
+
+        <div class="section-title">Recent Searches</div>
+        <div class="search-list">
+          ${recent.map(item => `
+            <button onclick="openSongList('Search Results', [songs[0], songs[1], songs[2]])">
+              <span>${escapeHtml(item)}</span>
+              <span style="color:#98a2b3">⌕</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBrowse(){
+      return `
+        <div class="browse-page">
+          <div class="topspace"></div>
+
+          <div class="header">
+            <button class="back" onclick="back()">← Back</button>
+          </div>
+
+          <div class="browse-title-wrap">
+            <h1 class="title">Browse</h1>
+          </div>
+
+          <button class="browse-category popular" onclick="openSongList('Popular Songs', categories.popular.songs)">
+            <span>↗</span>
+            <span>Popular</span>
+          </button>
+
+          <button class="browse-category nostalgic" onclick="openSongList('Nostalgic Songs', categories.nostalgic.songs)">
+            <span>◷</span>
+            <span>Nostalgic</span>
+          </button>
+
+          <button class="browse-category random" onclick="openSongList('Random Songs', categories.random.songs)">
+            <span>☺</span>
+            <span>Random</span>
+          </button>
+
+          <div class="section-title">Singers</div>
+
+          <div class="singers-grid">
+            <button class="singer-item" onclick="openSongList('費玉清', songs.filter(s => s.singer === 'Fei Yu-Ching'))">
+              <img class="singer-photo" src="images/singers/fei-yu-ching.jpg" alt="費玉清">
+              <div class="singer-name">費玉清</div>
+            </button>
+
+            <button class="singer-item">
+              <img class="singer-photo" src="images/singers/teresa-teng.jpg" alt="鄧麗君">
+              <div class="singer-name">鄧麗君</div>
+            </button>
+
+            <button class="singer-item">
+              <img class="singer-photo" src="images/singers/tsai-chin.jpg" alt="蔡琴">
+              <div class="singer-name">蔡琴</div>
+            </button>
+
+            <button class="singer-item">
+              <img class="singer-photo" src="images/singers/fong-fei-fei.jpg" alt="鳳飛飛">
+              <div class="singer-name">鳳飛飛</div>
+            </button>
+
+            <button class="singer-item">
+              <img class="singer-photo" src="images/singers/yeh-chi-tien.jpg" alt="葉啟田">
+              <div class="singer-name">葉啟田</div>
+            </button>
+
+            <button class="singer-item">
+              <img class="singer-photo" src="images/singers/liu-wen-cheng.jpg" alt="劉文正">
+              <div class="singer-name">劉文正</div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSongList(){
+      return `
+        <div class="topspace"></div>
+        <div class="header">
+          <button class="back" onclick="back()">← Back</button>
+          <h1 class="title">${escapeHtml(state.songListTitle)}</h1>
+        </div>
+        ${state.songListSongs.map(renderSongCard).join('')}
+      `;
+    }
+
+    function renderFavorites(){
+      const favSongs = getFavoriteSongs();
+      const favoriteSingers = [...new Set(favSongs.map(s => s.singer))];
+
+      return `
+        <div class="topspace"></div>
+        <div class="header">
+          <button class="back" onclick="back()">← Back</button>
+          <h1 class="title">My Favorites</h1>
+        </div>
+
+        <div class="searchbox">
+          <span>⌕</span>
+          <input placeholder="Search within favorites">
+        </div>
+
+        <div class="chips">
+          <button class="tab ${state.activeFavoritesTab==='songs' ? 'active' : ''}" onclick="state.activeFavoritesTab='songs';render()">Songs</button>
+          <button class="tab ${state.activeFavoritesTab==='singers' ? 'active' : ''}" onclick="state.activeFavoritesTab='singers';render()">Singers</button>
+        </div>
+
+        <div class="sort-row">
+          <label>Sort by:</label>
+          <select class="sort-btn" onchange="state.favoriteSort=this.value;render()">
+            <option value="recent" ${state.favoriteSort==='recent' ? 'selected' : ''}>Recently added</option>
+            <option value="az" ${state.favoriteSort==='az' ? 'selected' : ''}>A–Z</option>
+          </select>
+        </div>
+
+        ${
+          state.activeFavoritesTab === 'songs'
+            ? (favSongs.map(renderSongCard).join('') || '<div class="profile-msg">No favorite songs yet.</div>')
+            : (favoriteSingers.map(singer => `
+                <button class="singer-card" onclick="openSongList('Search Results', songs.filter(s=>s.singer==='${escapeHtml(singer)}'))">
+                  ${escapeHtml(singer)}
+                </button>
+              `).join('') || '<div class="profile-msg">No favorite singers yet.</div>')
+        }
+      `;
+    }
+
+    function renderProfile(){
+      return `
+        <div class="topspace"></div>
+        <div class="header">
+          <button class="back" onclick="back()">← Back</button>
+          <h1 class="title">Profile</h1>
+        </div>
+        <div class="card">
+          <div class="song-title">User Profile</div>
+          <div style="display:grid; gap:12px; margin-top:8px;">
+            <div style="font-size:16px; color:var(--text);"><strong>Name:</strong> Guest User</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlayer(){
+      const song = songs.find(s => s.id === state.playerSongId) || songs[0];
+      const lines = (song.lyrics || []).map((line, idx) => `
+        <p class="line ${idx===state.currentLine ? 'current' : ''}">${escapeHtml(line)}</p>
+      `).join('');
+
+      if (state.ktv && song.id === '1') {
+        return `
+          <div class="topspace"></div>
+          <div class="header">
+            <button class="back" onclick="back()">← Back</button>
+          </div>
+
+          <div class="ktv-player-wrap">
+            <div class="ktv-player-badge">🎤 KTV Mode</div>
+            <h1 class="ktv-song-title">${escapeHtml(song.title)}</h1>
+            <div class="ktv-song-singer">${escapeHtml(song.singer)}</div>
+          </div>
+
+          <img class="ktv-cover" src="${escapeHtml(song.cover || 'images/ktv/moon-represents-my-heart.jpg')}" alt="${escapeHtml(song.title)}">
+
+          <div class="ktv-lyrics-panel">
+            <div class="lyrics">${lines}</div>
+          </div>
+
+          <button class="ktv-play-btn" onclick="togglePlay()">${state.isPlaying ? 'Pause' : 'Play'}</button>
+
+          <div class="ktv-action-row">
+            <button class="ktv-exit-btn" onclick="toggleKtv()">Exit KTV</button>
+            <button class="ktv-favorite-btn" onclick="toggleFavorite('${song.id}')">
+              ${state.favorites.has(song.id) ? '♥ Favorite' : '♡ Favorite'}
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="topspace"></div>
+        <div class="header">
+          <button class="back" onclick="back()">← Back</button>
+        </div>
+
+        <div class="center" style="margin-bottom:22px;">
+          ${state.ktv ? '<div class="ktv-badge">🎤 KTV Mode</div><div class="ktv-hint">Singing view preview</div>' : ''}
+          <h1 class="title" style="font-size:${state.ktv ? '26px' : '30px'}; line-height:1.15; color:${state.ktv ? '#ffffff' : 'var(--text)'};">
+            ${escapeHtml(song.title)}
+          </h1>
+          <div class="subtitle" style="font-size:${state.ktv ? '16px' : '18px'};">${escapeHtml(song.singer)}</div>
+        </div>
+
+        <div class="lyrics-card">
+          <div class="lyrics">${lines}</div>
+        </div>
+
+        <button class="big-player" onclick="togglePlay()">${state.isPlaying ? 'Pause' : 'Play'}</button>
+
+        <div class="bottom-actions">
+          <button class="secondary-btn ${state.ktv ? 'outline' : ''}" onclick="toggleKtv()">${state.ktv ? 'Exit KTV' : 'KTV Mode'}</button>
+          <button class="favorite-btn ${state.favorites.has(song.id) ? 'active' : ''}" onclick="toggleFavorite('${song.id}')">${state.favorites.has(song.id) ? '♥' : '♡'} Favorite</button>
+        </div>
+      `;
+    }
+
+    function togglePlay(){
+      const song = songs.find(s => s.id === state.playerSongId) || songs[0];
+      if (!song.lyrics || song.lyrics.length === 0) return;
+
+      if (state.isPlaying) {
+        stopPlayback();
+      } else {
+        state.isPlaying = true;
+        clearInterval(state.timer);
+        state.timer = setInterval(() => {
+          state.currentLine += 1;
+          if (state.currentLine >= song.lyrics.length) {
+            state.currentLine = 0;
+            stopPlayback();
+          }
+          render();
+        }, 2000);
+      }
+      render();
+    }
+
+    function toggleKtv(){
+      state.ktv = !state.ktv;
+      render();
+    }
+
+    function updateNav(){
+      let current = 'home';
+      if (state.page === 'favorites') current = 'favorites';
+      else if (state.page === 'profile') current = 'profile';
+      else current = 'home';
+
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.nav === current));
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nav = btn.dataset.nav;
+        stopPlayback();
+        if (nav === 'favorites') push('favorites');
+        if (nav === 'home') push('home');
+        if (nav === 'profile') push('profile');
+      });
+    });
+
+    function render(){
+      const currentSong = songs.find(s => s.id === state.playerSongId);
+
+      screen.className = 'screen'
+        + (state.page === 'player' && state.ktv ? ' ktv' : '')
+        + (state.page === 'player' && state.ktv && currentSong && currentSong.id === '1' ? ' moon-song' : '');
+
+      let html = '';
+      if (state.page === 'home') html = renderHome();
+      else if (state.page === 'search') html = renderSearch();
+      else if (state.page === 'browse') html = renderBrowse();
+      else if (state.page === 'songList') html = renderSongList();
+      else if (state.page === 'favorites') html = renderFavorites();
+      else if (state.page === 'profile') html = renderProfile();
+      else if (state.page === 'player') html = renderPlayer();
+
+      screen.innerHTML = html;
+      updateNav();
+    }
+
+    window.push = push;
+    window.back = back;
+    window.openSongList = openSongList;
+    window.openPlayer = openPlayer;
+    window.toggleFavorite = toggleFavorite;
+    window.togglePlay = togglePlay;
+    window.toggleKtv = toggleKtv;
+    window.state = state;
+    window.songs = songs;
+
+    render();
+  </script>
+</body>
+</html>
